@@ -103,6 +103,8 @@ async function wall(count, sizes = [{ width: 1600, height: 1200 }], onSelect = n
         card,
         onSelect,
         count,
+        // The cases below read the tiles in database order.
+        shuffle: null,
     });
 
     const rects = fragment.children.map(n => {
@@ -268,6 +270,7 @@ async function mixedWall(rows) {
         },
         card,
         count: rows.length,
+        shuffle: null,
     });
     const nodes = fragment.children.map(n => ({
         isPanel: n.className.includes('is-panel'),
@@ -463,6 +466,72 @@ check(
     'no handler leaves no listener',
     quiet.fragment.children.every(tile => !tile.listeners.click),
     true
+);
+
+/* ---------- The shuffle ---------- */
+
+const { shuffleEntries } = await import(`${ROOT}/public/js/components/mosaic.js`);
+const deck = Array.from({ length: 30 }, (_, i) => i);
+
+const shuffled = shuffleEntries(deck, Math.random);
+check(
+    'a shuffle keeps every row',
+    [...shuffled].sort((a, b) => a - b),
+    deck
+);
+check('a shuffle leaves the input alone', deck[0], 0);
+
+// One random source gives one order, so a test can pin it.
+const pinned = () =>
+    shuffleEntries(
+        deck,
+        (
+            seed => () =>
+                (seed = (seed * 9301 + 49297) % 233280) / 233280
+        )(7)
+    );
+check('one source gives one order', pinned(), pinned());
+
+// A database larger than the wall shows a different set on each load.
+async function firstPieces(shuffle) {
+    globalThis.fetch = async () => ({
+        ok: true,
+        status: 200,
+        text: async () =>
+            JSON.stringify(
+                Array.from({ length: 200 }, (_, i) => ({
+                    id: `piece-${i}`,
+                    images: [{ key: `piece-${i}.jpg`, width: 1600, height: 1200 }],
+                }))
+            ),
+    });
+    const result = await renderMosaic({
+        container: { replaceChildren() {} },
+        card,
+        count: 20,
+        shuffle,
+    });
+    return result.entries.slice(0, 20).map(entry => entry.id);
+}
+
+const loadA = await firstPieces(Math.random);
+const loadB = await firstPieces(Math.random);
+check('two loads show different pictures', loadA.join() === loadB.join(), false);
+
+const inOrder = await firstPieces(null);
+check('a null shuffle keeps database order', inOrder[0], 'piece-0');
+
+// A redraw hands the rows back, so the same pictures stay on the wall.
+const held = await renderMosaic({
+    container: { replaceChildren() {} },
+    card,
+    count: 20,
+    entries: inOrder.map(id => ({ id, images: [{ key: `${id}.jpg`, width: 1600, height: 1200 }] })),
+});
+check(
+    'rows the caller hands over keep their order',
+    held.entries.map(entry => entry.id),
+    inOrder
 );
 
 // A small screen gives too few cells for a full wall, so the field grows to

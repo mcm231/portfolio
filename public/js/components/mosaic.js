@@ -382,6 +382,19 @@ function buildTile(
 
 // Returns the rows, or null when the API did not answer. An empty array and
 // a dead API mean different things, so they must not look alike.
+// A shuffled copy of the rows, by Fisher-Yates. Each order is equally likely,
+// so a database larger than the wall shows a different set on each load.
+export function shuffleEntries(entries, random) {
+    const order = [...entries];
+
+    for (let i = order.length - 1; i > 0; i--) {
+        const j = Math.floor(random() * (i + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+    }
+
+    return order;
+}
+
 async function loadEntries() {
     try {
         const entries = await api.rows();
@@ -400,13 +413,19 @@ async function loadEntries() {
 //   entries   rows the caller already holds, so a redraw asks the API for
 //             nothing. Leave it out and the wall loads them itself. A null
 //             means the API did not answer.
-//   seed      fixes the layout, so the wall looks the same on every visit.
+//   shuffle   the random source that orders the rows the wall loads itself,
+//             so each page load shows a new mix. Rows the caller hands over
+//             keep their order, so a redraw keeps the same pictures. A null
+//             keeps the database order.
+//   seed      fixes the layout, so the tile shapes stay the same on every
+//             visit. Only the pictures in them change.
 export async function renderMosaic({
     container,
     card,
     onSelect = null,
     count = TILE_RANGE.start,
     entries,
+    shuffle = Math.random,
     seed = 20260102,
 }) {
     // TILE_RANGE is the contract of the slider, and js/home.js holds it there.
@@ -443,7 +462,11 @@ export async function renderMosaic({
     const cardRect = placeCard(grid, span);
 
     // One tile per row in the database. No image repeats.
-    const loaded = entries === undefined ? await loadEntries() : entries;
+    let loaded = entries;
+    if (loaded === undefined) {
+        loaded = await loadEntries();
+        if (loaded && shuffle) loaded = shuffleEntries(loaded, shuffle);
+    }
 
     // A null means the API did not answer, so the real count is unknown and
     // the wall shows panels alone.
