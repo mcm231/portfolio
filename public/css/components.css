@@ -61,7 +61,7 @@ body.about {
     padding: calc(var(--space-8) + var(--space-6)) var(--space-7) var(--space-8);
 }
 
-/* Room for the drawer rail. css/base.css does the same for .page. */
+/* Room for the menu button column. css/base.css does the same for .page. */
 @media (min-width: 900px) {
     .about-page {
         padding-left: calc(var(--menu-rail) + var(--space-4));

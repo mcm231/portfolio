@@ -97,8 +97,8 @@ body.home {
     user-select: none;
 }
 
-/* The wall controls, in one fixed column at the bottom right. The slider sits
-   over the zoom buttons. */
+/* The wall controls, in one fixed column at the bottom right. The slider row
+   sits over the zoom buttons. */
 .view-tools {
     position: fixed;
     right: var(--space-5);
@@ -107,8 +107,8 @@ body.home {
     display: flex;
     flex-direction: column;
     /* The widest child sets the column width, and every child takes it. So
-       the slider box runs from the left edge of the zoom out button to the
-       right edge of Recenter. */
+       the slider row runs from the left edge of Recenter to the right edge
+       of the zoom in button. */
     align-items: stretch;
     gap: var(--space-2);
 }
@@ -120,12 +120,68 @@ body.home {
     gap: var(--space-2);
 }
 
-/* How many pieces the wall draws. No box: the rail and the count sit straight
-   on the plane, so the rail runs the width of the button row below it. */
-.view-size {
+/* The slider and the triangle that opens it, in one row over the buttons.
+   The triangle sits at the right end, over the zoom in button. */
+.view-size-row {
     display: flex;
     align-items: center;
+    gap: var(--space-2);
+}
+
+/* How many pieces the wall draws. No box: the rail and the count sit straight
+   on the plane. The slider keeps its room while hidden, so the row never
+   shifts when it opens. */
+.view-size {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
     gap: var(--space-3);
+    min-width: 0;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(var(--space-3));
+    transition:
+        opacity 0.24s ease,
+        transform 0.24s ease,
+        visibility 0.24s;
+}
+
+.view-size-row.is-open .view-size {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* A bare triangle, with no box. It points right while the slider is hidden,
+   and turns half a circle to point at the slider when it opens. */
+.view-size-toggle {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--color-accent);
+    cursor: pointer;
+}
+
+.view-size-toggle:hover {
+    color: var(--color-accent-hover);
+}
+
+.view-size-arrow {
+    width: 12px;
+    height: 14px;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+    transition: transform 0.24s ease;
+}
+
+.view-size-row.is-open .view-size-arrow {
+    transform: rotate(180deg);
 }
 
 /* The count holds its width, so the row never shifts as the number grows. */

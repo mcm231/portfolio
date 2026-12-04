@@ -20,6 +20,8 @@ const menu = document.getElementById('menu');
 const loadingScreen = document.getElementById('loading-screen');
 const wallSize = document.getElementById('wall-size');
 const wallSizeCount = document.getElementById('wall-size-count');
+const wallSizeRow = document.getElementById('view-size-row');
+const wallSizeToggle = document.getElementById('wall-size-toggle');
 
 /* ---------- Pan ---------- */
 
@@ -51,6 +53,13 @@ plane.addEventListener(
     },
     true
 );
+
+// The triangle opens and closes the wall size slider. CSS turns the triangle
+// and shows the slider from the class.
+wallSizeToggle.addEventListener('click', () => {
+    const open = wallSizeRow.classList.toggle('is-open');
+    wallSizeToggle.setAttribute('aria-expanded', String(open));
+});
 
 /* ---------- Drawer ---------- */
 

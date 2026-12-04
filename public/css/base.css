@@ -91,23 +91,11 @@ input,
     top: 0;
     bottom: 0;
     z-index: 50;
-    width: calc(var(--menu-rail) + var(--menu-fade));
+    width: var(--menu-rail);
     pointer-events: none;
 }
 
-/* The rail: a solid teal core, then a fade out to the right. The fade lives on
-   this pseudo-element so it never touches the open drawer. */
-.menu::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(165deg, var(--color-brand) 0%, var(--color-brand-light) 100%);
-    /* The mask reads alpha only. Black here means keep, not a color. */
-    -webkit-mask-image: linear-gradient(to right, #000 0, #000 var(--menu-rail), transparent 100%);
-    mask-image: linear-gradient(to right, #000 0, #000 var(--menu-rail), transparent 100%);
-}
-
-/* The rail shows an even margin on every side of the button. */
+/* A solid teal square, with an even margin on every side inside the rail. */
 .menu-toggle {
     position: absolute;
     left: var(--space-4);
@@ -117,9 +105,14 @@ input,
     height: calc(var(--menu-rail) - var(--space-4) * 2);
     padding: 0;
     border: none;
-    background: none;
+    background: var(--color-brand);
     cursor: pointer;
     pointer-events: auto;
+    transition: background 0.2s ease;
+}
+
+.menu-toggle:hover {
+    background: var(--color-brand-dark);
 }
 
 /* Three bars, drawn from one element plus its two pseudo-elements. */
@@ -215,6 +208,53 @@ input,
     opacity: 1;
 }
 
+/* The Manage dropdown. The button reads like a link, with a chevron that
+   points down while the list is open. */
+.menu-manage {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: var(--space-3) var(--space-6);
+    border: none;
+    background: none;
+    color: var(--color-on-brand);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: left;
+    opacity: 0.86;
+    cursor: pointer;
+    transition:
+        background 0.18s ease,
+        opacity 0.18s ease;
+}
+
+.menu-manage:hover {
+    background: var(--veil-on-brand);
+    opacity: 1;
+}
+
+.menu-manage::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 0.18s ease;
+}
+
+.menu-manage[aria-expanded='true']::after {
+    transform: rotate(45deg);
+}
+
+/* The links inside the dropdown sit one step in. */
+.menu-sub a {
+    padding-left: calc(var(--space-6) + var(--space-4));
+}
+
 /* The page a visitor stands on. A bar on the left edge and full strength text
    mark it at rest, so it never reads as a hover. Teal carries the site, and
    STYLE_GUIDE.md keeps amethyst for the one Add button. */
@@ -224,6 +264,10 @@ input,
     background: var(--veil-on-brand);
     opacity: 1;
     font-weight: 600;
+}
+
+.menu-sub a[aria-current='page'] {
+    padding-left: calc(var(--space-6) + var(--space-4) - 3px);
 }
 
 #menu-scrim {
@@ -249,7 +293,7 @@ input,
     padding: var(--space-7) var(--space-7) var(--space-8);
 }
 
-/* The teal rail of the drawer is fixed and 80px wide, so a wide page keeps
+/* The menu button sits in a fixed column 80px wide, so a wide page keeps
    room for it. The padding stays even, or a centered page would sit off
    center. On a narrow screen the button covers the corner, which the centered
    header leaves clear. css/components.css does the same for .about-page. */

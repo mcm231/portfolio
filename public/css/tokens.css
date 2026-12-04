@@ -107,7 +107,6 @@
     --radius-pill: 999px;
     --radius-soft: 2px;
 
-    --menu-rail: 80px; /* solid part of the teal rail */
-    --menu-fade: 110px; /* the rail fade to its right */
+    --menu-rail: 80px; /* the column the menu button sits in */
     --menu-drawer: 270px;
 }

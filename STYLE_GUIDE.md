@@ -59,8 +59,8 @@ Never read a palette token in a component. Read a role token:
 | `--color-ink-muted`        | Space Indigo, lightened   | A caption, a date, a count                      |
 | `--color-line`             | Alice Blue, darkened      | A divider. Decoration only                      |
 | `--color-line-strong`      | Space Indigo, lightened   | A control boundary                              |
-| `--color-brand`            | Teal                      | The rail gradient, dark end                     |
-| `--color-brand-light`      | Teal, lightened           | The rail gradient, light end                    |
+| `--color-brand`            | Teal                      | The menu button square                          |
+| `--color-brand-light`      | Teal, lightened           | A loading screen tint                           |
 | `--color-brand-dark`       | Teal, darkened            | The drawer, the band, text on light             |
 | `--color-brand-deep`       | Teal, darkest             | A hover                                         |
 | `--color-brand-soft`       | Teal over Alice Blue      | A quiet hover fill                              |
@@ -187,7 +187,7 @@ The side menu is a standard drawer. Every page that has a menu uses this
 behavior:
 
 1. A hamburger button sits at the top left, above the drawer.
-2. The teal rail sits behind the button and fades out to the right.
+2. A solid teal square sits behind the button. It has no gradient.
 3. The drawer slides in from the left over 240ms.
 4. A scrim covers the rest of the page and dims it.
 5. A click on the scrim, a press of Escape, or a click on the button closes it.

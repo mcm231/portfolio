@@ -59,18 +59,34 @@
 
         <div class="view-tools">
             <!-- How many tiles the wall draws. js/home.js sets the range from
-                 js/components/mosaic.js, so no number lives in this file. -->
-            <div class="view-size">
-                <input
-                    id="wall-size"
-                    class="view-size-range"
-                    type="range"
-                    aria-label="How many pieces the wall draws"
-                />
-                <output id="wall-size-count" class="view-size-count" for="wall-size"></output>
+                 js/components/mosaic.js, so no number lives in this file. The
+                 slider stays hidden until the triangle opens it. -->
+            <div id="view-size-row" class="view-size-row">
+                <div id="view-size" class="view-size">
+                    <input
+                        id="wall-size"
+                        class="view-size-range"
+                        type="range"
+                        aria-label="How many pieces the wall draws"
+                    />
+                    <output id="wall-size-count" class="view-size-count" for="wall-size"></output>
+                </div>
+                <button
+                    id="wall-size-toggle"
+                    class="view-size-toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="view-size"
+                    aria-label="Wall size"
+                >
+                    <span class="view-size-arrow" aria-hidden="true"></span>
+                </button>
             </div>
 
             <div class="view-controls">
+                <button id="recenter" class="button button-quiet is-hidden" type="button">
+                    Recenter
+                </button>
                 <button
                     id="zoom-out"
                     class="button button-quiet button-icon"
@@ -86,9 +102,6 @@
                     aria-label="Zoom in"
                 >
                     +
-                </button>
-                <button id="recenter" class="button button-quiet is-hidden" type="button">
-                    Recenter
                 </button>
             </div>
         </div>

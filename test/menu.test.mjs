@@ -120,8 +120,22 @@ function shell() {
     return { nav, toggle, panel };
 }
 
+// Every link in the panel, in order, the ones under Manage too.
 function anchors(panel) {
-    return panel.children[0].children.map(item => item.children[0]);
+    const found = [];
+    const walk = node => {
+        for (const child of node.children || []) {
+            if (child.tag === 'a') found.push(child);
+            walk(child);
+        }
+    };
+    walk(panel);
+    return found;
+}
+
+// The Manage item, the last item in the top list.
+function manageOf(panel) {
+    return panel.children[0].children.find(item => item.className === 'menu-private');
 }
 
 function press(key) {
@@ -217,38 +231,47 @@ drawer.open();
 press('Escape');
 check('Escape closes the drawer', about.nav.classList.contains('is-open'), false);
 
-/* ---------- The private links ---------- */
+/* ---------- The Manage dropdown ---------- */
 
 const owner = shell();
 mountMenu(owner.nav);
-const gated = () =>
-    owner.panel.children[0].children.filter(item => item.className === 'menu-private');
+const manage = manageOf(owner.panel);
+const manageToggle = manage.children[0];
+const manageList = manage.children[1];
 
+check('the top list holds no private link', owner.panel.children[0].children.length, 6);
+check('the dropdown reads Manage', manageToggle.textContent, 'Manage');
+check('four links sit under Manage', manageList.children.length, 4);
 check(
-    'a private link starts hidden',
-    gated().every(item => item.hidden),
+    'only private links sit under Manage',
+    manageList.children.every(
+        item => MENU_LINKS.find(entry => entry.href === item.children[0].href).isPrivate
+    ),
     true
 );
+check('the dropdown starts hidden', manage.hidden, true);
 
 await new Promise(resolve => setTimeout(resolve, 0));
-check(
-    'the owner sees the private links',
-    gated().every(item => !item.hidden),
-    true
-);
-check('four links wait for the session', gated().length, 4);
+check('the owner sees the dropdown', manage.hidden, false);
+
+check('the list starts closed on a public page', manageList.hidden, true);
+check('the button reports closed', manageToggle.attrs['aria-expanded'], 'false');
+click(manageToggle);
+check('the button opens the list', manageList.hidden, false);
+check('the button reports open', manageToggle.attrs['aria-expanded'], 'true');
+click(manageToggle);
+check('the button closes the list', manageList.hidden, true);
+
+// On a private page the list starts open, so the current link shows.
+const upload = shell();
+mountMenu(upload.nav, { current: '/pages/upload' });
+check('the list starts open on a private page', manageOf(upload.panel).children[1].hidden, false);
 
 allowed = false;
 const guest = shell();
 mountMenu(guest.nav);
 await new Promise(resolve => setTimeout(resolve, 0));
-check(
-    'a visitor sees no private link',
-    guest.panel.children[0].children
-        .filter(item => item.className === 'menu-private')
-        .every(item => item.hidden),
-    true
-);
+check('a visitor sees no dropdown', manageOf(guest.panel).hidden, true);
 
 /* ---------- A page with no drawer ---------- */
 

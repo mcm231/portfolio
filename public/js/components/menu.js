@@ -9,8 +9,9 @@
 // never an id.
 import { api } from '../api.js';
 
-// Every page the menu names, in the order it shows them. A private link waits
-// for /api/session, because src/gate.js guards the route behind it.
+// Every page the menu names, in the order it shows them. A private link sits
+// in the Manage dropdown, which waits for /api/session, because src/gate.js
+// guards the route behind it.
 export const MENU_LINKS = [
     { href: '/', label: 'Home' },
     { href: '/pages/gallery', label: 'Gallery Search' },
@@ -50,9 +51,13 @@ export function mountMenu(menu, { current = location.pathname } = {}) {
     if (!toggle || !panel) return null;
 
     const here = linkOf(current);
-    const privateItems = [];
 
     const list = document.createElement('ul');
+
+    // The private links go in their own list, under the Manage button.
+    const manageList = document.createElement('ul');
+    manageList.id = 'menu-manage-list';
+    manageList.className = 'menu-sub';
 
     for (const entry of MENU_LINKS) {
         const item = document.createElement('li');
@@ -65,15 +70,33 @@ export function mountMenu(menu, { current = location.pathname } = {}) {
         // visitor on this page needs no link back to it.
         if (entry.href === here) anchor.setAttribute('aria-current', 'page');
 
-        if (entry.isPrivate) {
-            item.className = 'menu-private';
-            item.hidden = true;
-            privateItems.push(item);
-        }
-
         item.appendChild(anchor);
-        list.appendChild(item);
+        (entry.isPrivate ? manageList : list).appendChild(item);
     }
+
+    // The Manage dropdown starts hidden, and the session decides if it shows.
+    // On a private page it starts open, so the current link is in view.
+    const manage = document.createElement('li');
+    manage.className = 'menu-private';
+    manage.hidden = true;
+
+    const manageToggle = document.createElement('button');
+    manageToggle.type = 'button';
+    manageToggle.className = 'menu-manage';
+    manageToggle.textContent = 'Manage';
+    manageToggle.setAttribute('aria-controls', manageList.id);
+
+    function setManageOpen(open) {
+        manageList.hidden = !open;
+        manageToggle.setAttribute('aria-expanded', String(open));
+    }
+
+    setManageOpen(MENU_LINKS.some(entry => entry.isPrivate && entry.href === here));
+    manageToggle.addEventListener('click', () => setManageOpen(manageList.hidden));
+
+    manage.appendChild(manageToggle);
+    manage.appendChild(manageList);
+    if (manageList.children.length > 0) list.appendChild(manage);
 
     panel.replaceChildren(list);
 
@@ -106,16 +129,14 @@ export function mountMenu(menu, { current = location.pathname } = {}) {
         if (event.key === 'Escape') setOpen(false);
     });
 
-    // These links are a courtesy, not a lock. src/gate.js blocks the routes,
-    // so a visitor who unhides an item still lands on the Access login page.
+    // The dropdown is a courtesy, not a lock. src/gate.js blocks the routes,
+    // so a visitor who unhides it still lands on the Access login page.
     api.session()
         .then(({ allowed }) => {
-            privateItems.forEach(item => {
-                item.hidden = !allowed;
-            });
+            manage.hidden = !allowed;
         })
         .catch(() => {
-            // Leave the links hidden.
+            // Leave the dropdown hidden.
         });
 
     return {
