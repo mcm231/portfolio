@@ -186,9 +186,36 @@ body.about {
     background: var(--color-mark-line);
 }
 
+/* A phone has less height to spend, so the hero and the sections sit closer
+   together. The top still clears the menu bar. */
 @media (max-width: 760px) {
     .about-page {
-        padding: calc(var(--space-8) + var(--space-6)) var(--space-5) var(--space-8);
+        padding: calc(var(--menu-bar) + var(--space-5)) var(--space-5) var(--space-7);
+    }
+
+    .hero {
+        gap: var(--space-6);
+        padding-bottom: var(--space-6);
+    }
+
+    .hero-heading {
+        margin-bottom: var(--space-4);
+    }
+
+    .hero-text .button {
+        margin-top: var(--space-4);
+    }
+
+    .section {
+        padding: var(--space-6) 0;
+    }
+
+    .section-heading {
+        margin-bottom: var(--space-5);
+    }
+
+    .section-heading::after {
+        margin-top: var(--space-3);
     }
 }
 

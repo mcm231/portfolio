@@ -239,6 +239,18 @@
 }
 
 @media (max-width: 760px) {
+    /* A phone skips the four pieces in the hero, so the buttons sit near the
+       top. */
+    .hero-media {
+        display: none;
+    }
+
+    /* A phone keeps the one button that asks for a commission. The menu
+       still links to the plain contact form. */
+    .hero-actions .button-quiet {
+        display: none;
+    }
+
     /* No room for a label beside its line, so the label sits over it. */
     .note-pairs {
         grid-template-columns: 1fr;

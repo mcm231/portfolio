@@ -207,6 +207,11 @@ check(
     '/pages/contact'
 );
 
+// The top bar on a phone carries the name, as a way home.
+const brand = about.nav.querySelector('.menu-brand');
+check('the bar names the site', brand.textContent, 'Maya Malavasi');
+check('the name goes home', brand.href, '/');
+
 /* ---------- Opening and closing ---------- */
 
 check('the drawer starts closed', about.nav.classList.contains('is-open'), false);

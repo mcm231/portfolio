@@ -219,7 +219,6 @@ input,
     border: none;
     background: none;
     color: var(--color-on-brand);
-    font-family: inherit;
     font-size: var(--text-sm);
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -330,6 +329,94 @@ input,
     right: var(--space-5);
     top: var(--space-5);
     z-index: 10;
+}
+
+/* The name in the top bar. A wide screen has no bar, so it hides there. */
+.menu-brand {
+    display: none;
+}
+
+/* On a phone the menu is a bar across the top. The button and the name sit
+   in it, and the links drop down under it across the full width. The bar
+   takes the darker teal, because body text on it must meet 4.5 to 1. */
+@media (max-width: 760px) {
+    .menu {
+        right: 0;
+        bottom: auto;
+        width: auto;
+        height: var(--menu-bar);
+        background: var(--color-brand-dark);
+        pointer-events: auto;
+    }
+
+    .menu-toggle {
+        left: var(--space-2);
+        top: calc((var(--menu-bar) - 48px) / 2);
+        width: 48px;
+        height: 48px;
+        background: none;
+    }
+
+    .menu-toggle:hover {
+        background: var(--veil-on-brand);
+    }
+
+    .menu-brand {
+        position: absolute;
+        left: calc(var(--space-2) + 48px + var(--space-3));
+        top: 0;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        height: var(--menu-bar);
+        color: var(--color-on-brand);
+        font-family: var(--font-display);
+        font-size: var(--text-sm);
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-decoration: none;
+        text-transform: uppercase;
+    }
+
+    .menu-panel {
+        top: var(--menu-bar);
+        bottom: auto;
+        width: 100%;
+        max-height: calc(100vh - var(--menu-bar));
+        padding: var(--space-3) 0 var(--space-4);
+        background: var(--color-brand-dark);
+        opacity: 0;
+        transform: translateY(calc(var(--space-3) * -1));
+        transition:
+            transform 0.2s ease,
+            opacity 0.2s ease,
+            visibility 0.2s;
+    }
+
+    .menu.is-open .menu-panel {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* A bigger touch target for each link. */
+    .menu-panel a,
+    .menu-manage {
+        padding-top: var(--space-4);
+        padding-bottom: var(--space-4);
+    }
+
+    /* The content starts under the bar, with a smaller gutter on the sides. */
+    .page {
+        padding: calc(var(--menu-bar) + var(--space-5)) var(--space-5) var(--space-7);
+    }
+
+    .page-header {
+        margin-bottom: var(--space-5);
+    }
+
+    .forward-link {
+        top: calc(var(--menu-bar) + var(--space-3));
+    }
 }
 
 .field {

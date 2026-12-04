@@ -416,3 +416,15 @@ Max panels in the slider is 500
 Nope, 500 is too many, make it 250
 Default 125 panels
 Randomize the images that show up in the mosaic. If there are more images than panels, randomize which ones are chosen to be shown each time the page reloads.
+Help me make this site mobile friendly. Move menu to top of screen, maybe a format change for some of the pages on mobile? Walk me through it and let me make decisions when needed.
+mobile only: the white center panel with my name and subtitle and Gallery Search button should be as wide as the screen.
+I changed my mind about the previous instruction, ignore it.
+The gallery search bar still extends too far from the screen.
+Commissions page: contact and request button should be on the same line. Request commission is first.
+header images don't show on mobile in the comissions page.
+I meant that I want header images not to show on mobile for comissions page
+too much space under header title for pages and around the section dividers on mobile
+Contact Me button in commissions page should not show on mobile
+about page gallery search button goes below header photo
+Contact form, general note: remove "I will reply from my email address"
+The manage dropdown font does not seem to conform to the style guide.

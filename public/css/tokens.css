@@ -108,5 +108,6 @@
     --radius-soft: 2px;
 
     --menu-rail: 80px; /* the column the menu button sits in */
+    --menu-bar: 56px; /* the top bar on a phone */
     --menu-drawer: 270px;
 }

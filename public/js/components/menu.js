@@ -100,6 +100,14 @@ export function mountMenu(menu, { current = location.pathname } = {}) {
 
     panel.replaceChildren(list);
 
+    // The name in the top bar, a way home. css/base.css shows it on a phone
+    // only, where the menu becomes a bar across the top.
+    const brand = document.createElement('a');
+    brand.className = 'menu-brand';
+    brand.href = '/';
+    brand.textContent = 'Maya Malavasi';
+    menu.appendChild(brand);
+
     // The scrim never shows at rest, so it needs no place in the markup.
     const scrim = document.createElement('div');
     scrim.id = 'menu-scrim';

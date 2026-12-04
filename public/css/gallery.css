@@ -31,6 +31,22 @@ body.gallery {
     .grid {
         grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
     }
+
+    /* No room for the three controls on one line. The filter type takes the
+       first line, and the value and Add share the second. A min width of zero
+       lets a field shrink below the width the browser gives it. */
+    .search-bar {
+        flex-wrap: wrap;
+    }
+
+    .search-bar select.field {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+
+    .search-bar .field-grow {
+        min-width: 0;
+    }
 }
 
 .grid-item {

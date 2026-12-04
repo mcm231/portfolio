@@ -80,6 +80,10 @@
 }
 
 @media (max-width: 760px) {
+    .contact-hero {
+        padding-bottom: var(--space-6);
+    }
+
     .link-cards {
         grid-template-columns: 1fr;
     }

@@ -107,4 +107,25 @@
     .hero-media::before {
         display: none;
     }
+
+    /* The photo sits between the heading and the button. The text box steps
+       aside, so its children join the grid beside the photo, and the button
+       moves to the end. */
+    .about-hero {
+        gap: 0;
+    }
+
+    .about-hero .hero-text {
+        display: contents;
+    }
+
+    .about-hero .button {
+        order: 1;
+        justify-self: start;
+    }
+
+    .band {
+        margin-top: var(--space-6);
+        padding: var(--space-7) var(--space-5);
+    }
 }
