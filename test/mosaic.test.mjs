@@ -465,6 +465,19 @@ check(
     true
 );
 
+// A small screen gives too few cells for a full wall, so the field grows to
+// seat every tile the slider asks for.
+const { TILE_RANGE } = await import(`${ROOT}/public/js/components/mosaic.js`);
+for (const [w, h] of [
+    [390, 844],
+    [1280, 720],
+]) {
+    globalThis.window = { innerWidth: w, innerHeight: h };
+    const full = await wall(TILE_RANGE.max);
+    check(`a ${w} by ${h} screen seats the full wall`, full.rects.length, TILE_RANGE.max);
+}
+globalThis.window = { innerWidth: 1512, innerHeight: 864 };
+
 let failed = 0;
 for (const [label, got, want] of results) {
     const pass = got === want;

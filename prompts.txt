@@ -409,3 +409,10 @@ instead of alice blue try light green
 Remove the light green from tokens.css, use light teal or whichever it is per the style guide
 Put all the permissions-gated menu links in a dropdown called Manage that also only shows with the correct permissions.
 Yeah I don't like the home screen gradient, remove it
+Let me zoom out on the home page 50% further
+Make default number of mosaic panels shown 150
+Zoom limit 35%
+Max panels in the slider is 500
+Nope, 500 is too many, make it 250
+Default 125 panels
+Randomize the images that show up in the mosaic. If there are more images than panels, randomize which ones are chosen to be shown each time the page reloads.

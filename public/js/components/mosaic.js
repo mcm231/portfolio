@@ -23,6 +23,7 @@ const CELL = 118; // px, one grid unit
 const GAP = 3; // px of page showing between two tiles
 const FIELD_SCALE_X = 2.4; // field width, in screens
 const FIELD_SCALE_Y = 2.8; // field height, in screens
+const CELLS_PER_TILE = 3; // grid cells to hold for each tile, gaps included
 const EDGE_OPACITY = 0.72; // opacity of the outermost tiles
 const LARGE_FIRST = 3; // tiles nearest the card that prefer a big shape
 
@@ -32,7 +33,7 @@ const LARGE_FIRST = 3; // tiles nearest the card that prefer a big shape
 // A wall below the minimum reads as a handful of pictures rather than a wall.
 // A wall above the maximum asks the browser to lay out more tiles than a
 // visitor can look at.
-export const TILE_RANGE = { min: 20, max: 150, start: 75 };
+export const TILE_RANGE = { min: 20, max: 250, start: 125 };
 
 // Tile footprints in cells, [cols, rows], grouped by the shape of the image
 // they can hold. A photo only ever lands in a tile of its own orientation, so
@@ -424,6 +425,15 @@ export async function renderMosaic({
 
     let cols = Math.ceil((window.innerWidth * FIELD_SCALE_X) / CELL);
     let rows = Math.ceil((window.innerHeight * FIELD_SCALE_Y) / CELL);
+
+    // A big count needs more cells than the screen gives. Grow both sides by
+    // one factor, so the field keeps the shape of the screen.
+    const needed = wanted * CELLS_PER_TILE + span.cols * span.rows;
+    if (cols * rows < needed) {
+        const grow = Math.sqrt(needed / (cols * rows));
+        cols = Math.ceil(cols * grow);
+        rows = Math.ceil(rows * grow);
+    }
 
     // Match the parity of the card span, so the card lands dead center.
     if ((cols - span.cols) % 2 !== 0) cols += 1;

@@ -4,7 +4,7 @@
 // touches the DOM itself: every frame it calls onChange(pan) and lets the
 // caller decide what to move.
 
-const MIN_SCALE = 0.5;
+const MIN_SCALE = 0.35;
 const MAX_SCALE = 2.5;
 const WHEEL_STEP = 0.0016; // scale change per wheel pixel
 const LINE_HEIGHT_PX = 16; // a wheel line, when the event reports lines
