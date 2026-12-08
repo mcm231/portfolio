@@ -410,3 +410,5 @@ fix both
 Rephrase: I love debating AI ethics and policy, so these stances are constantly changing. I’m always open for an educational debate. Also remove the 2 cols below
 I’m torn between two worlds, with vastly differing opinions in each one --> Each interaction gives me a vastly different opinion on AI, which makes it difficult... boundaries sometimes. It helps to have a firm line.
 It helps to have a firm line: I will not use AI for any of my art; I will use AI for my code. If I am working with a blend of the two, I will separate out the parts in these categories
+I will use AI for my code, so long as I am in control of the process and can explain the final result to someone else.
+Write a basic placeholder email for people contacting me by commission. Leave it to the user to fill out the information.

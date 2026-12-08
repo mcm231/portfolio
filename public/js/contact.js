@@ -45,13 +45,23 @@ const messageInput = document.getElementById('message');
 const TOPICS = {
     commission: {
         subject: 'Commission enquiry',
-        message: `[ The commission template goes here. ]
+        message: `Hi Maya,
 
-What I would like:
+I would like to request a commission. Here are the details:
 
-The size I want:
+Type (Line Art, Flat colors, Render, Full Scene, or Special):
 
-When I need it by:
+Number of characters:
+
+Description of the piece:
+
+Reference links:
+
+Personal or commercial use:
+
+Deadline, if any:
+
+Thank you!
 `,
     },
 };
