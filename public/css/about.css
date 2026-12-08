@@ -43,10 +43,19 @@
     line-height: 1.6;
 }
 
-.column-heading {
+/* Full width paragraphs. A line stops near 70 characters, so it stays easy to
+   read. */
+.section-intro {
+    max-width: 68ch;
+}
+
+.section-intro p {
     margin: 0 0 var(--space-4);
-    font-size: var(--text-lg);
-    font-weight: 500;
+    line-height: 1.6;
+}
+
+.section-intro p:last-child {
+    margin-bottom: 0;
 }
 
 /* Closing band */

@@ -380,3 +380,33 @@ Contact Me button in commissions page should not show on mobile
 about page gallery search button goes below header photo
 Contact form, general note: remove "I will reply from my email address"
 The manage dropdown font does not seem to conform to the style guide.
+leave the history as it is
+collapse all other branches except main
+Here is the text for the About Me subsection. Bold the phrases "I am a ___"
+<pasted_content id="1596">
+I am an artist. I create visual art, write stories, and love pouring heart into creations that represent me. I love creating characters, landscapes, and stories, whether fantastical or mundane. and I care about making a space where daydreams can turn into joyful expression through human art.
+I am an engineer. I break problems down into actionable steps. I approach obstacles like an experiment to discover. I find joy in solving the technical aspects of a project and in implementing them with precision.
+I am a computer scientist. As a professional software developer, I pride myself on my technical knowledge and implementation. I care deeply about continuous learning and I love discussing developments and ethical implications of emerging technologies. 
+Most of all, I’m a generalist. I don’t limit myself to single-category boxes, and if something interests me, you can bet that I will start learning about it. I firmly believe that everyone should have a little bit of artistry in them, just like how everyone should have a little bit of technological understanding, project management, and curiosity.
+</pasted_content id="1596">
+suggest a good revision for this text. Make the tone fun but professional. Do not edit, just suggest
+revised last paragraph: Most of all, I’m a generalist. I don’t limit myself to single-category boxes, and if something interests me, you can bet that I will start learning about it. I firmly believe that everyone needs a spark of artistry, technological understanding, project management, and curiosity.
+make it "mundane, and"
+updated: 
+<pasted_content id="1596">
+I am an artist. I create visual art, write stories, and love pouring heart into creations that represent me. I love creating characters, landscapes, and stories, whether fantastical or mundane. I care about turning daydreams into joyful expression through human art.
+I am an engineer. I break problems down into actionable steps. I approach obstacles like an experiment to discover. My favorite part of any project is the technical puzzle, and implementing my solution with precision.
+I am a computer scientist. As a professional software developer, I pride myself on my technical knowledge and implementation. I am always learning and I will happily talk your ear off about new technology and the ethical questions that come with it.
+Most of all, I’m a generalist. I don’t fit in one box, nor do I want to try. I have a long list of hobbies and interests, and if something catches my interest, I am probably already reading about it.I firmly believe that everyone needs a spark of artistry, technological understanding, and curiosity.
+</pasted_content id="1596">
+last paragraph update: Most of all, I’m a generalist, and I don’t fit in one box. I have a long list of hobbies and interests, and if something catches my interest, I am probably already reading about it. I firmly believe that everyone needs a spark of artistry, technological understanding, and curiosity.
+Thoughts on AI section: 
+<pasted_content id="1596">
+When it comes to generative Artificial Intelligence, I’m split between many worlds. On one hand, I am a staunch believer in human-created, non-generated art; regardless of the medium, I believe art must have minute human oversight throughout the entire process, not merely stopping at a prompt or an idea. On the other hand, I am a software developer and I use AI daily as a coding assistant, unit tester, and review safety net. Using AI has helped me develop more varied and personalized tools, fine tune my coding for complex projects, and when used judiciously can help me learn more about the things I’m building. 
+I’m torn between two worlds, with vastly differing opinions in each one. It makes it difficult to determine boundaries sometimes, so it helps to have a firm grasp of my fundamental lines. I will not use AI for any of my art. I will use AI for my code. If there is one field with a blend of the two I will separate out the parts in these categories (in game design, for example, I would hand-draw the art assets but let AI help on coding).
+I love debating AI ethics and policy, so these stances are constantly changing. At the risk of rambling too much (I revised this so many times to cut it shorter), let’s get into it.
+</pasted_content id="1596">
+fix both
+Rephrase: I love debating AI ethics and policy, so these stances are constantly changing. I’m always open for an educational debate. Also remove the 2 cols below
+I’m torn between two worlds, with vastly differing opinions in each one --> Each interaction gives me a vastly different opinion on AI, which makes it difficult... boundaries sometimes. It helps to have a firm line.
+It helps to have a firm line: I will not use AI for any of my art; I will use AI for my code. If I am working with a blend of the two, I will separate out the parts in these categories
