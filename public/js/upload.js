@@ -175,7 +175,8 @@ function setStatus(message, kind) {
     status.className = `form-status${kind ? ` is-${kind}` : ''}`;
 }
 
-// Every field except the name, the id, the description, and the galleries.
+// Every field except the name, the id, the description, the tags, and the
+// galleries.
 // The id fills itself from the name or the file. The server checks the same
 // list, so a direct POST cannot skip one.
 function firstProblem() {
@@ -188,10 +189,6 @@ function firstProblem() {
     }
 
     if (!dateInput.value) return [dateInput, 'Pick the date created.'];
-
-    if (tagField.values().length === 0) {
-        return [document.getElementById('tag-input'), 'Add at least one tag.'];
-    }
 
     return null;
 }

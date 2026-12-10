@@ -419,3 +419,5 @@ revert the scatter changes. What I really want is just for the panels directly a
 allow zoom min 15%
 zoom min 25
 zoom min 30
+tags should not be required when uploading/editing something
+Triple check the tests one last time.

@@ -48,7 +48,7 @@ stubDom();
 
 const { renderMosaic } = await import(`${ROOT}/public/js/components/mosaic.js`);
 
-const CELL = 118,
+const CELL = 177,
     GAP = 3;
 // A card that answers with what the wall wrote on it, the way the DOM does.
 // The size must settle on the first draw and never move again.
@@ -283,7 +283,7 @@ async function mixedWall(rows) {
                     .find(p => p[0] === '--w')[1]
             ) +
                 3) /
-            118,
+            CELL,
         hasImage: n.children.length > 0,
         color: n.style._v['--panel'],
         label: n.attrs && n.attrs['aria-label'],

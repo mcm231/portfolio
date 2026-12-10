@@ -140,13 +140,20 @@ check(
     'Type an id. Nothing else gives one.'
 );
 
-const beforeReject = r2.size;
-const missingTag = await upload({ tags: [] });
-check('no tag is rejected', missingTag.json.error, 'Pick at least one tag.');
-check('a rejected upload adds nothing', r2.size, beforeReject);
+// Tags are optional, on a new row and on an edit.
+const noTags = await upload({ id: 'no-tags', tags: [] });
+check('an upload needs no tag', noTags.status, 201);
+check('the stored tags are empty', JSON.parse(kv.get('no-tags')).tags, []);
 
+await upload({ noFile: true, id: 'no-tags', overwrite: 'true', tags: ['ink'] });
+const clearedTags = await upload({ noFile: true, id: 'no-tags', overwrite: 'true', tags: [] });
+check('an edit may clear the tags', clearedTags.status, 200);
+check('the cleared tags are empty', JSON.parse(kv.get('no-tags')).tags, []);
+
+const beforeReject = r2.size;
 const missingMedium = await upload({ mediums: [] });
 check('no medium is rejected', missingMedium.json.error, 'Name at least one medium.');
+check('a rejected upload adds nothing', r2.size, beforeReject);
 
 // Any term is allowed. It is cleaned, not checked against a list.
 const freeTerms = await upload({

@@ -92,8 +92,8 @@ export async function saveRow(request, env) {
         return badRequest('Name at least one medium.');
     }
 
+    // Tags are optional. A row with none stores an empty list.
     const tags = normalizeList(form.getAll('tags'));
-    if (tags.length === 0) return badRequest('Pick at least one tag.');
 
     const dateCreated = String(form.get('dateCreated') || '').trim();
     if (!dateCreated) return badRequest('Give the date created.');

@@ -52,7 +52,7 @@ for (let i = 0; i < 40; i++) wheel(-300);
 check('zoom stops at 250 percent', round(view.scale), 2.5);
 
 for (let i = 0; i < 120; i++) wheel(300);
-check('zoom stops at 35 percent', round(view.scale), 0.35);
+check('zoom stops at 30 percent', round(view.scale), 0.3);
 
 // Zoom about a point keeps that point still. Read the live state first: the
 // loops above left the controller at its floor.
@@ -83,7 +83,7 @@ check(
 pan.zoomBy(100);
 check('zoomBy obeys the ceiling', round(view.scale), 2.5);
 pan.zoomBy(0.001);
-check('zoomBy obeys the floor', round(view.scale), 0.35);
+check('zoomBy obeys the floor', round(view.scale), 0.3);
 
 // A plain click must not capture the pointer, or the link under it dies.
 clock = 0;
