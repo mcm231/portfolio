@@ -412,3 +412,10 @@ I’m torn between two worlds, with vastly differing opinions in each one --> Ea
 It helps to have a firm line: I will not use AI for any of my art; I will use AI for my code. If I am working with a blend of the two, I will separate out the parts in these categories
 I will use AI for my code, so long as I am in control of the process and can explain the final result to someone else.
 Write a basic placeholder email for people contacting me by commission. Leave it to the user to fill out the information.
+make mosaic tiles 1.5x larger
+avoid the blank holes in the mosaic. Fill them with empty panels if needed.
+avoid the blank holes in the mosaic, specifically in the center. As it moves towards the outside, holes are alright to make it look more scattered. Fill the center with empty panels if needed.
+revert the scatter changes. What I really want is just for the panels directly around the center name label section to have images. The previous scatter was fine.
+allow zoom min 15%
+zoom min 25
+zoom min 30

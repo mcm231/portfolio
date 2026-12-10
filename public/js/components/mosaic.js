@@ -19,7 +19,7 @@ import { buildCodeBlock } from './code-tile.js';
 import { readImages, previewKey } from '../shared/row.js';
 import { api } from '../api.js';
 
-const CELL = 118; // px, one grid unit
+const CELL = 177; // px, one grid unit
 const GAP = 3; // px of page showing between two tiles
 const FIELD_SCALE_X = 2.4; // field width, in screens
 const FIELD_SCALE_Y = 2.8; // field height, in screens
@@ -395,6 +395,21 @@ export function shuffleEntries(entries, random) {
     return order;
 }
 
+// Moves up to `count` rows with a picture to the front, so the tiles that
+// touch the card show photos rather than code or color. The other rows keep
+// their order behind them.
+function imagesFirst(entries, count) {
+    const lead = [];
+    const rest = [];
+
+    for (const entry of entries) {
+        if (lead.length < count && tileKind(entry) === 'image') lead.push(entry);
+        else rest.push(entry);
+    }
+
+    return [...lead, ...rest];
+}
+
 async function loadEntries() {
     try {
         const entries = await api.rows();
@@ -470,7 +485,12 @@ export async function renderMosaic({
 
     // A null means the API did not answer, so the real count is unknown and
     // the wall shows panels alone.
-    const pieces = loaded === null ? [] : loaded.slice(0, wanted);
+    //
+    // The first tiles seat nearest the card, so the ring around it takes
+    // pictures. A tile averages about two cells along the card edge, so the
+    // ring holds about one tile for each cell of card width and height.
+    const ring = span.cols + span.rows + 2;
+    const pieces = loaded === null ? [] : imagesFirst(loaded, ring).slice(0, wanted);
 
     // A wall wider than the database fills the rest with empty panels. They
     // come last, so they take the cells furthest from the card.
